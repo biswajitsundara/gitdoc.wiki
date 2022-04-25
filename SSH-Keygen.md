@@ -31,10 +31,14 @@ Just hit enter to skip setting the password, else set the password.
 
 ## 4. Copy the public key
 `$ clip < ~/.ssh/id_rsa.pub`
-* This will copy the public key to the clipboard
+This will copy the public key to the clipboard
 
 ## 5. Add the public key in Git
-
+* Go to your git repo
+* Profile -> Settings -> SSH & GPG Keys
+* Click on 'New SSH Key
+* Title = the title of the key (e.g home_dell)
+* Key = Paste the key copied to clipboard 
 
 ## The complete Flow
 <pre>
