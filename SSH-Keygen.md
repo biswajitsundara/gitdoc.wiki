@@ -3,7 +3,7 @@ SSH keys are a pair of public and private keys are used to authenticate/establis
 * And add the `public` key in the github.
 * So whenever our computer/laptop will try to connect to github cloud, it will allow.
 
-## 1. Generate the SSH Key
+### 1. Generate the SSH Key
 `$ ssh-keygen -t rsa -b 4096 -c "iambis@gmail.com"`
 <pre>
 t -- specifies the type of key to be created. The commonly used is "rsa"
@@ -18,29 +18,30 @@ Just hit enter to skip setting the password, else set the password.
 </pre>
 
 
-## 2. Start the SSH agent
+### 2. Start the SSH agent
 `$ eval $(ssh-agent -s)`
 * ssh-agent is a key manager for SSH. 
 * It holds your keys and certificates in memory unencrypted, and ready for use by ssh . 
 * It saves you from typing a passphrase every time you connect to a server.
 
-## 3. Add the private key
+### 3. Add the private key
 `$ ssh-add ~/.ssh/id_rsa`
 * The ssh-add command takes the private key password 
 * And adds it to the list maintained by ssh-agent
 
-## 4. Copy the public key
+### 4. Copy the public key
 `$ clip < ~/.ssh/id_rsa.pub`
+
 This will copy the public key to the clipboard
 
-## 5. Add the public key in Git
-* Go to your git repo
+### 5. Add the public key in Git
+* Go to your remote git repo `https://github.com/username`
 * Profile -> Settings -> SSH & GPG Keys
 * Click on 'New SSH Key
-* Title = the title of the key (e.g home_dell)
-* Key = Paste the key copied to clipboard 
+* Title = `the title of the key (e.g home_dell)`
+* Key = `Paste the key copied to clipboard`
 
-## The complete Flow
+### The complete Flow
 <pre>
 biswa@DESKTOP-8DO45Q1 MINGW64 ~
 <b>$ ssh-keygen -t rsa -b 4096 -C "iambis@gmail.com"</b>
