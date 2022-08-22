@@ -74,3 +74,17 @@ git add --all
 git commit -m "phone"
 git push -u origin feature1
 </pre>
+
+## Stash commands
+| Commands                   | Description                                                      | 
+| :--------------------------|:-----------------------------------------------------------------| 
+| `git stash`                | This will create a stash with no name                            | 
+| `git stash apply`          | Applies the most recent stash (0th index) from the stash list    |   
+| `git stash list`           | Displays all the stashes                                         | 
+| `git stash apply {index}`  | From the stash list applies the stash based on the index (0,1..) |
+| `git stash drop {index}`   | Deletes the stash from the list                                  |
+| `git stash push -m "desc"` | Creates a stash with the provided description (easy to find)     |
+| `git stash pop {index}`    | Applies the stash and deletes it from the list                   |
+| `git stash clear`          | Clears the stash list                                            |
+
+Note: Don't add curly braces with index like {0}, it should be 0,1 etc.
