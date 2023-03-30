@@ -38,7 +38,6 @@ Let's replicate the scenario
    <h1>Contact us</h1>
 </html>
 ```
-
 <br><br>**3. feature/about branch**
 * Create a new file `about.html`
 * The content of the file is
@@ -47,3 +46,56 @@ Let's replicate the scenario
    <h1>About us</h1>
 </html>
 ```
+* Update the `hello.html` file
+```html
+<html>
+   <h1>Hello World</h1>
+   <p>About us</p>
+</html>
+```
+* Create an PR and merge the PR
+
+<br><br>**feature/contactus branch**
+* Update the `hello.html` file
+```html
+<html>
+   <h1>Hello World</h1>
+   <p>Contact us</p>
+</html>
+```
+* If we go to PR preview, it will say we need to resolve one conflict
+* The conflict is on the `hello.html` file
+
+## Solution
+1. First, make sure we are on feature branch  `git checkout feature/contactus`
+1. Fetch the latest changes from the remote master branch `git fetch origin master`
+1. Once latest changes are pulled, start the rebase `git rebase origin/master`
+1. If any conflicts occur git will pause and ask to resolve the conflict
+1. Edit the file, resolve the conflict and save the changes
+1. Then stage the changes using `git add <file>`
+1. Continue the rebase process after resolving all the conflicts `git rebase --continue`
+1. Repeat steps 4-7 until all changes from the `master` branch have been applied to the `feature` branch.
+1. Now the rebase process is complete
+1. Push the changes to the remote feature branch `git push --force-with-lease origin feature/contactus`
+1. Use `--force-with-lease` option to avoid overwriting any changes that have been made to the feature branch since your last push.
+1. That's it! The feature branch should now include all the changes from the `master` branch.
+
+```console
+git checkout feature/contactus
+git fetch origin master
+git rebase origin/master
+  |
+  | if conflict occurs
+  | git add <file>
+  | git rebase --continue
+  |
+git push --force-with-lease origin features/contactus
+```
+
+## git rebase origin/master
+This is a  git command that replays the changes made on the origin/master branch on top of your current branch.
+* When you run this command, Git will first identify the common ancestor commit of your current branch and the origin/master branch.
+* It will then apply each commit that exists in origin/main but not in your current branch, one by one, on top of your branch.
+* This effectively integrates the changes made in `origin/master` into your branch's history.
+* Using git rebase helps keeping the `feature` branch up-to-date with changes made to the master branch
+* and helps to ensure a smoother merge when the feature is eventually merged back into the master branch.
