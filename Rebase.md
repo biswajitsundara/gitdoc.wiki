@@ -20,6 +20,8 @@ Git rebase should be used with caution, especially in a collaborative environmen
 * So before merging, we can `rebase` our branch with `master` so all the latest changes come in
 * We resolve the conflicts if there are any and then finally merge to master
 
+![rebase](https://github.com/biswajitsundara/gitdoc/blob/main/rebase.jpg)
+
 ## Problem
 Let's replicate the scenario
 <br><br>**1. Master branch**
