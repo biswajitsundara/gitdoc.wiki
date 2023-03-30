@@ -1,14 +1,18 @@
 The git merge command integrates the branch to the current branch
 
 ## Fast Forward Merge
-* Let's say we cut a `feature` branch from the `master` branch
-* We made few changes on the `feature` branch and in `master` branch there are no new changes after the feature branch was cut
-* Now if we merge the feature branch to the master branch it is called `fast forward` merge.
-* Because in this the branch being merged has all its changes ahead of the current branch.
+* This merge operation occurs when the branch being merged has all its changes ahead of the current branch.
 * So instead of creating a new merge commit, Git can simply move the current branch pointer forward to the latest commit of the other branch.
 * So the `master`(head) pointer will be moved to the latest commit of the `feature` branch
 * This results in a linear history and a cleaner git log. 
 * When we use the `git merge` command, it will check the current branch's history and if the changes are linear it will go for fast forward merge.
+
+### Example
+* Let's say we create "feature" branch from "master" branch
+* We make some changes to the "feature" branch and commit them.
+* There are no other commits made to the "master" branch after the feature branch was created.
+* We switch back to the "master" branch and run the command `git merge feature`.
+* Since the changes in "feature" branch are entirely linear git will perform a fast-forward merge by simply moving the "master" branch pointer (HEAD) to the latest commit of the "feature" branch.
 ```console
 //1. Currently on master branch
 git branch
