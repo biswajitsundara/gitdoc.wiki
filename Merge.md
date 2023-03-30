@@ -40,3 +40,66 @@ Fast-forward
 git push -u origin master
 ```
 Note that a fast-forward merge can only be performed when there are no other changes made to the current branch after the branch being merged was created. 
+
+
+## 2. Recursive Merge
+* Occurs when the changes being merged diverge from the current branch's history, resulting in multiple commit paths.
+* In this case, Git creates a new merge commit that combines the changes from both branches and creates a new commit that represents the merge.
+* When you use the git merge command, Git will first check whether the changes being merged diverge from the current branch's history. 
+* If the changes are not entirely linear and diverge, then Git will perform a recursive merge.
+
+### Example
+* Let's say we create a "feature" branch from "master"
+* We make some changes to the "feature" branch and commit them.
+* Meanwhile, another person makes changes to the "master" branch and commits them.
+* We switch back to the "master" branch and run the command `git merge feature`.
+* Git will recognize that there are multiple commit paths and perform a recursive merge. 
+* It will create a new merge commit that combines the changes from both branches and creates a new commit that represents the merge.
+* If there are conflicts between the changes in both branches, Git will prompt you to resolve them manually before finalizing the merge.
+
+```console
+//1. Currently on master branch
+git branch
+*master
+
+//2. Create the feature branch
+git checkout -b feature/register
+create a file 'register.html'
+git add --all
+git commit -m "register"
+git push -u origin feature/register
+
+//3. Master branch got updated
+git checkout master
+open an existing file (hello.html), add a new line
+git add --all
+git commit -m "updated hello"
+git push -u origin master
+
+//4. Switch to master and then merge the feature branch (master <--- feature)
+git checkout master
+git merge feature/register
+Merge made by the 'recursive' strategy.
+ register.html | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+ create mode 100644 register.html
+
+//5. Check the git log
+//We will see one more commit is created by Git
+git log
+commit ee8983edb880573857402c3344123 (HEAD -> main)
+Merge: 5e7884b 753cfd9
+Author: Biswajit Sundara <bis@gmail.com>
+Date:   Fri Jan 31 01:38:10 2023 +0530
+
+    Merge branch 'feature/register'
+
+commit 5e3284b92f87f6b8m5m3ckc6fcbe42742bb (origin/main)
+Author: Biswajit Sundara <bis@gmail.com>
+Date:   Fri Jan 31 01:35:41 2023 +0530
+
+    updated hello
+
+//6. Push the changes to remote
+git push -u origin master
+```
