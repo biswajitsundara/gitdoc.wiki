@@ -107,3 +107,48 @@ Date:   Fri Jan 31 01:35:41 2023 +0530
 //6. Push the changes to remote
 git push -u origin master
 ```
+
+## Merge Conflict
+* The merge conflict occurs when git is unable to merge two branches together automatically because there are conflicting changes in the code.
+* This happens when two or more branches have made changes to the same file or the same lines of code in a file
+* Git is unable to determine which changes should be kept and which should be discarded.
+* When Git encounters a merge conflict, it will pause the merge process and ask the user to manually resolve the conflict.
+* The user will then need to open the file(s) with conflicts and decide which changes to keep, which to discard
+* When a file goes to conflict state it will have both the changes in the file highlighted by `<<<< ===`
+```console
+<<<<<<< HEAD
+this is some content to mess with
+content to append
+=======
+totally different content to merge later
+>>>>>>> new_branch_to_merge_later
+```
+* The user needs to manually remove the part that's not required, save and commit the file
+* This might happen when two developers are working on the same codebase
+* Or when a developer is working on multiple branches and tries to merge them together. 
+
+## Auto Merge
+* When resolving a merge conflict, we have the option to accept changes from either "ours" or "theirs".
+* We can perform this automatic merge when we are clear which code to retain.
+* Let's say we have a `feature` branch created out of `master` branch and `hello.html` is updated by both branches
+* Accepting changes from `ours` means that you are choosing to keep the version of the code that exists in the current branch we are working on. 
+* This is useful if we want to ignore the changes made in the other branch and only keep our changes.
+* Accepting changes from `theirs` means that you are choosing to keep the version of the code that exists in the branch you are merging in.
+* This is useful if we want to ignore our changes and only keep the changes made in the other branch.
+
+```console
+git branch
+*master
+
+//it will keep master branch's updates and ignore feature/works branch's updates for the conflicting file
+git merge -X ours feature/works
+
+Auto-merging hello.html
+Merge made by the 'recursive' strategy.
+
+//it will bring feature/works branch's updates and ignore master branch's updates for the conflicting file
+git merge -X theirs feature/works
+
+```
+* Note that using these options will only affect the merge conflict resolution and will not affect the final merged code.
+* After resolving the conflict, we will still need to commit the changes to complete the merge.
