@@ -11,3 +11,23 @@ git add --all
 git commit -m "message"
 git push -u origin feature1
 </pre>
+
+## Delete the branch
+We need to have write access to delete a branch.
+
+1. Switch to another branch using the git checkout command
+```console
+git checkout master
+```
+
+2. Delete the local branch using the git branch command with the -d flag
+This will delete the feature-branch branch from your local repository.
+```console
+git branch -d feature-branch
+```
+
+3. Delete the remote branch using the git push command with the --delete or -d flag
+This will delete the feature-branch branch from the remote repository.
+```console
+git push origin --delete feature-branch
+```
