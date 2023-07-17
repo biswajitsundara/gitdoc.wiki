@@ -1,4 +1,4 @@
-## Create a new branch
+## 1. Create a new branch
 Let's create a new branch in local and push to remote.
 * Make sure you are on the branch from where you want to cut the new branch
 * Use the command `git branch` to check you are on which branch
@@ -12,7 +12,7 @@ git commit -m "message"
 git push -u origin feature1
 ```
 
-## Delete the branch
+## 2. Delete the branch
 We need to have write access to delete a branch.
 
 1. Switch to another branch using the git checkout command
