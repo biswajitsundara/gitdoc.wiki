@@ -81,4 +81,11 @@ add this to the github ssh key.
 
 ```
 
+## Key Points
+- Whenever we need to work on the multiple ssh and it doesn't work
+- Kill the ssh agent `eval $(ssh-agent -k)`
+- Restart the agent `eval $(ssh-agent -s)` 
+- Add the ssh key `ssh-add ~/.ssh/bisdocs_rsa`
+- Verify the ssh is added to the agent `ssh-add -l`
+
 Tha's it! now we can use multiple ssh keys.
