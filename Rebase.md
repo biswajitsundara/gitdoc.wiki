@@ -101,3 +101,18 @@ This is a  git command that replays the changes made on the origin/master branch
 * This effectively integrates the changes made in `origin/master` into your branch's history.
 * Using git rebase helps keeping the `feature` branch up-to-date with changes made to the master branch
 * and helps to ensure a smoother merge when the feature is eventually merged back into the master branch.
+
+## Git Rebase (accept all master changes when conflict)
+* force push is safe here
+* This will create a commit history but won't create merge commit 
+```console
+# 1. Get the latest code
+git checkout feature/contactus
+git fetch origin master
+
+# 2. Rebase using 'ours' (Master) to resolve all conflicts automatically
+git rebase -X ours origin/master
+
+# 3. Push safely
+git push --force-with-lease origin feature/contactus
+```
