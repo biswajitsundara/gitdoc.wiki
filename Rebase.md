@@ -116,3 +116,15 @@ git rebase -X ours origin/master
 # 3. Push safely
 git push --force-with-lease origin feature/contactus
 ```
+
+## Git Rebase (another way)
+* Force push is safe here as it will override only your branch
+* Your branch is to safe to merge in master also
+* If anyone else is working on your branch then their local will be broken, they should fix it.
+```console
+git checkout feature/contactus
+git fetch
+git rebase origin/master
+git push origin feature/contactus --force
+```
+Note: instead of git fetch origin master, try `git fetch`
